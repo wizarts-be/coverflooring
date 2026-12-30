@@ -1,0 +1,125 @@
+@font-face{font-family:"Hanken";src:url("fonts/hanken.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--olijf:#747136;--olijf-d:#5d5a2a;--inkt:#101820;--grijs:#eee;--wit:#fff;--zacht:#59616a;--rand:clamp(20px,4vw,64px);--ruim:clamp(96px,13vw,208px);--r:6px;--e:cubic-bezier(.2,.75,.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;overflow-x:clip}
+body{font:400 1.125rem/1.55 "Hanken","Helvetica Neue",sans-serif;color:var(--inkt);background:var(--wit);-webkit-font-smoothing:antialiased}
+h1,h2,p,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+section[id]{scroll-margin-top:72px}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.4vw,5.5rem)}
+:focus-visible{outline:3px solid var(--olijf);outline-offset:4px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:20;background:var(--wit);padding:12px 16px}
+.knop{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:var(--r);background:var(--olijf);color:var(--wit);font:600 1rem/1 "Hanken",sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,transform .2s var(--e)}
+.knop:active{transform:scale(.98)}
+.knop.groot{min-height:60px;padding:0 30px;font-size:1.125rem}
+.knop.open{background:transparent;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.7)}
+.knop.wit{background:var(--wit);color:var(--inkt)}
+.link{display:inline-block;padding:10px 0;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/100% 1.5px no-repeat;transition:background-size .5s var(--e)}
+@media(hover:hover){.knop:hover{background:var(--olijf-d)}.knop.open:hover{background:var(--wit);color:var(--inkt)}.knop.wit:hover{background:var(--grijs)}.link:hover{background-size:0 1.5px;background-position:100% calc(100% - 8px)}}
+
+.top{position:fixed;z-index:10;inset:0 0 auto;display:flex;align-items:center;gap:36px;padding:18px var(--rand);color:var(--wit);transition:background-color .35s,color .35s,padding .35s var(--e),transform .45s var(--e)}
+.logo{position:relative;flex:none;width:128px}.logo img{height:auto;transition:opacity .35s}.logo .olijf{position:absolute;inset:0;opacity:0}
+.menu{display:flex;gap:32px;margin-left:auto}.menu a{padding:12px 0;font-weight:500}
+.mob{display:none}
+.top.vast{background:var(--wit);color:var(--inkt);padding-block:10px}.vast .wit{opacity:0}.vast .logo .olijf{opacity:1}.top.weg{transform:translateY(-100%)}.top:focus-within{transform:none}
+
+.hero{position:relative;height:100svh;min-height:620px;overflow:clip;color:var(--wit);background:var(--inkt)}
+.hero-beeld{position:absolute;inset:0;overflow:hidden}.hero-beeld img{height:116%;object-position:50% 100%}
+.hero-beeld::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(16 24 32/.55),rgb(16 24 32/.05) 30%,rgb(16 24 32/.12) 50%,rgb(16 24 32/.82))}
+.hero-tekst{position:absolute;inset:auto var(--rand) clamp(28px,5vh,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);align-items:end;gap:32px 64px}
+h1{font-size:min(8.6vw,19vh,10rem);line-height:.94;letter-spacing:-.05em}
+.regel{display:block;overflow:hidden;padding:.04em 0 .16em;margin-bottom:-.16em}.regel>span{display:block}
+.hero-zij p{font-size:1.25rem;line-height:1.45;margin-bottom:24px}.knoppen{display:flex;gap:12px;flex-wrap:wrap}
+
+.intro{padding:var(--ruim) var(--rand) calc(var(--ruim)*.7)}
+.vul{max-width:19em;font-size:clamp(1.875rem,4.3vw,4.25rem);line-height:1.12;font-weight:500;letter-spacing:-.035em;text-wrap:pretty}
+.namen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:16px 32px;margin-top:clamp(72px,9vw,144px);align-items:baseline}
+.namen p{color:var(--zacht)}.namen ul{list-style:none;display:flex;flex-wrap:wrap;gap:.35em 1.4em;font-size:clamp(1.375rem,2.1vw,2.125rem);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+
+.toepassingen h2{padding:0 var(--rand);margin-bottom:clamp(32px,4vw,64px)}
+.panelen{display:flex;gap:10px;height:min(76vh,760px);padding:0 var(--rand)}
+.paneel{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:var(--r);color:var(--wit);transition:flex-grow .8s var(--e)}
+.paneel.open{flex-grow:3.6}
+.paneel img{position:absolute;inset:0;transition:transform 1.2s var(--e)}
+.paneel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgb(16 24 32/.8))}
+.pt{position:absolute;z-index:1;left:26px;right:20px;bottom:24px}
+.pt strong{display:block;font-size:clamp(1.25rem,1.9vw,1.875rem);line-height:1.1;letter-spacing:-.025em;font-weight:600;max-width:9em}
+.paneel.open strong{max-width:none}
+.meer{display:block;width:24em;max-width:100%;max-height:0;opacity:0;transition:opacity .3s}
+.paneel.open .meer{max-height:none;padding-top:8px;opacity:1;transition:opacity .5s .3s}
+.paneel.open img{transform:scale(1.04)}
+
+.wissel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,104px);align-items:center;padding:var(--ruim) var(--rand)}
+.wissel h2{font-size:clamp(2.25rem,4.3vw,4.25rem)}.wissel p{max-width:26em;margin:24px 0 12px}
+.schuif{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);touch-action:pan-y}
+.schuif img{position:absolute;inset:0}.schuif .na{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.schuif input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.greep{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--wit)}
+.greep::after{content:"";position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--wit) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%23101820' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 20l-8 8 8 8M34 20l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 4px 20px rgb(16 24 32/.25)}
+.schuif:focus-within{outline:3px solid var(--olijf);outline-offset:4px}
+.tag{position:absolute;bottom:18px;padding:6px 12px;border-radius:4px;background:var(--wit);font-size:1rem;font-weight:600}.tag.l{left:18px}.tag.r{right:18px}
+
+.breed{position:relative;display:block;height:min(108vh,1000px);overflow:hidden;color:var(--wit);background:var(--inkt)}
+.breed img{height:124%;position:absolute;top:-12%}
+.breed::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(16 24 32/.5),transparent 45%)}
+.breed-tekst{position:absolute;z-index:1;inset:clamp(96px,14vh,150px) var(--rand) auto;display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:16px 64px;align-items:end;font-size:1.25rem;line-height:1.45}
+.breed-tekst strong{font-size:clamp(2.5rem,5.6vw,5.75rem);line-height:1;letter-spacing:-.045em;font-weight:600;max-width:11em}
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,8vw,136px);padding:var(--ruim) var(--rand)}
+.kader{display:block;overflow:hidden;border-radius:var(--r)}.kader img{height:114%}
+.case{display:block}.case strong{display:block;margin-top:20px;font-size:1.5rem;letter-spacing:-.025em;font-weight:600}.case>span:last-child{display:block;max-width:30em;color:var(--zacht)}
+.a .kader{aspect-ratio:5/6}.b .kader{aspect-ratio:4/5}
+.duo-r{padding-top:clamp(0px,9vw,150px)}.duo-r h2{font-size:clamp(2rem,3.3vw,3.25rem);line-height:1.05;margin-bottom:clamp(48px,7vw,112px)}.b{width:84%;margin-bottom:28px}
+@media(hover:hover){.kader img{transition:scale 1.2s var(--e)}.case:hover img{scale:1.035}}
+
+.kleuren{position:relative;min-height:100svh;overflow:clip;color:var(--wit);display:grid;transition:color .4s}
+.kleuren[data-licht="1"]{color:var(--inkt)}
+.kleur-in{transition:background-color .4s}.kleuren[data-licht="1"] .kleur-in{background:rgb(255 255 255/.42)}.kleuren[data-licht="1"] :is(legend,.staal p){font-weight:650}
+.stof{position:absolute;inset:0;background:url(img/st-oranje.jpg) center/640px}.stof.nieuw{clip-path:inset(0 0 100% 0)}
+.kleur-in{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(72px,11vh,128px) var(--rand) clamp(32px,6vh,64px)}
+.kleuren h2{font-size:clamp(1.75rem,2.6vw,2.625rem);letter-spacing:-.03em}
+.kleurnaam{font-size:min(17vw,34vh);line-height:.9;font-weight:600;letter-spacing:-.065em;white-space:nowrap;margin-left:-.05em}
+.kleur-onder{display:flex;justify-content:space-between;align-items:end;gap:32px 64px;flex-wrap:wrap}
+fieldset{display:flex;flex-wrap:wrap;gap:12px}legend{padding:0;margin-bottom:14px;font-weight:500}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;opacity:0;inset:0}
+fieldset span{display:block;width:88px;height:88px;border-radius:var(--r);background-size:200px;box-shadow:0 0 0 2px rgb(255 255 255/.55);transition:transform .35s var(--e),box-shadow .2s}
+fieldset em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset :checked+span{transform:translateY(-8px);box-shadow:0 0 0 4px var(--wit),0 14px 24px rgb(16 24 32/.28)}fieldset :focus-visible+span{outline:3px solid var(--inkt);outline-offset:6px}
+.staal{max-width:360px}.staal p{margin-bottom:18px;font-weight:500}
+
+.werkwijze{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,8vw,136px);align-items:center;padding:var(--ruim) var(--rand)}
+.hoog{aspect-ratio:4/5}.werkwijze h2{font-size:clamp(2.25rem,4.3vw,4.25rem)}.ww-tekst>p{margin:24px 0 36px;max-width:30em}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 28px;padding:20px 0;border-top:1px solid #d5d8da}dt{font-weight:600;font-size:1.25rem;line-height:1.3;letter-spacing:-.015em}dd{color:var(--zacht)}
+
+.kringloop{background:var(--olijf);color:var(--wit);padding:var(--ruim) var(--rand) 0}
+.k-rij{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px 64px;align-items:end;margin-top:clamp(56px,9vw,150px)}
+.getal{font-size:min(15.5vw,17rem);line-height:.8;font-weight:600;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.k-rij div p{margin-bottom:16px}
+.baan{height:clamp(56px,8vw,120px);margin:clamp(48px,6vw,96px) calc(var(--rand)*-1) 0;background:var(--olijf-d)}.baan i{display:block;height:100%;width:71.4%;background:url(img/st-groen.jpg) center/420px;transform-origin:0 0}
+
+.aanvraag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,8vw,136px);padding:var(--ruim) var(--rand);background:var(--grijs)}
+.aanvraag h2+p{margin:24px 0 32px;max-width:24em}.tel{display:flex;align-items:baseline;gap:16px}.tel a{padding:6px 0;font-size:clamp(1.5rem,2.4vw,2.25rem);font-weight:600;letter-spacing:-.03em}.tel span{color:var(--zacht)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-content:start}.v{grid-column:1/-1}
+form label{font-weight:600}form input:not([type=checkbox]),select{display:block;width:100%;height:60px;margin-top:8px;padding:0 18px;border:1.5px solid #8b9298;border-radius:var(--r);background:var(--wit);color:inherit;font:500 1.125rem "Hanken",sans-serif}
+[aria-invalid=true]{border-color:#b3261e!important}.fout{color:#b3261e;font-weight:600;margin-top:-8px}
+.vink{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.vink input{width:24px;height:24px;margin:0;accent-color:var(--olijf)}.vink b{font-weight:600}
+footer{background:var(--inkt);color:var(--wit);padding:clamp(56px,8vw,128px) var(--rand) 40px;overflow:clip}
+.slot{font-size:9.2vw;line-height:1;font-weight:600;letter-spacing:-.055em;white-space:nowrap}
+.f-rij{display:flex;gap:64px;align-items:end;margin-top:clamp(48px,7vw,112px)}.f-rij img{width:128px;height:auto;margin-right:auto}.f-rij a{display:inline-block;padding:4px 0}.f-rij a:hover{text-decoration:underline}
+
+@media(max-width:860px){
+.menu,.top>.knop{display:none}.mob{display:block;margin-left:auto;position:relative}.mob summary{list-style:none;padding:12px 0;font-weight:600;cursor:pointer}.mob summary::-webkit-details-marker{display:none}
+.mob nav{position:fixed;inset:64px 0 auto;padding:12px var(--rand) 28px;background:var(--wit);color:var(--inkt);box-shadow:0 24px 40px rgb(16 24 32/.18)}.mob nav a{display:block;padding:12px 0;font-size:1.625rem;font-weight:600;letter-spacing:-.03em}
+.logo{width:108px}.top{padding-block:12px}
+.hero-beeld img{object-position:66% 100%}.hero-tekst{grid-template-columns:minmax(0,1fr);gap:20px}h1{font-size:min(12.9vw,17vh)}.hero-zij p{font-size:1.125rem;margin-bottom:20px}.hero-zij .knop{flex:1;padding:0 14px;font-size:1.0625rem}
+.hero-beeld::after{background:linear-gradient(rgb(16 24 32/.5),rgb(16 24 32/.05) 25%,rgb(16 24 32/.3) 50%,rgb(16 24 32/.9))}
+.namen,.wissel,.duo,.werkwijze,.k-rij,.aanvraag{grid-template-columns:minmax(0,1fr)}
+.panelen{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--rand);scrollbar-width:none}.paneel,.paneel.open{flex:0 0 80vw;height:112vw;scroll-snap-align:start}.meer{max-height:none;padding-top:8px;opacity:1}.pt strong{font-size:1.625rem;max-width:none}
+.breed{height:88svh}.breed::after{background:linear-gradient(rgb(16 24 32/.82) 30%,transparent 62%)}.breed img{object-position:46% 50%}.breed-tekst{grid-template-columns:minmax(0,1fr);font-size:1.125rem}
+.duo-r{padding-top:24px}.b{width:100%}
+fieldset{gap:10px}fieldset span{width:58px;height:58px}.staal{max-width:none}.staal .knop{width:100%}.kleurnaam{font-size:18.5vw}
+dl div{grid-template-columns:minmax(0,1fr)}.getal{font-size:23vw}
+.f-rij{flex-wrap:wrap;gap:28px 48px}.f-rij img{width:108px;flex-basis:auto;margin-right:50%}
+}
