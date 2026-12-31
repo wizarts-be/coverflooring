@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -74,20 +74,22 @@
 </section>
 
 <section class="aanvraag" id="aanvraag">
-  <div class="a-tekst"><h2>Vertel ons over je vloer</h2><p>Liever bellen?</p><p class="nr"><a href="tel:+3252258353">052 25 83 53</a> België</p><p class="nr"><a href="tel:+31320260190">0320 26 01 90</a> Nederland</p></div>
+  <h2>Vertel ons <br>over je vloer</h2>
+  <div class="bellen"><p>Liever bellen?</p><a href="tel:+3252258353">052 25 83 53</a><span>België</span><a href="tel:+31320260190">0320 26 01 90</a><span>Nederland</span></div>
   <form novalidate>
     <label>Waar komt hij?<select name="soort"><option>Beurs of stand</option><option>Event of ontvangst</option><option>Sporthal</option><option>Tijdelijke ruimte</option></select></label>
-    <label>Hoeveel m² ongeveer?<input type="number" name="m2" min="1" inputmode="numeric"></label>
-    <label>Wanneer?<input type="date" name="datum"></label>
-    <label>E-mail of telefoon (verplicht)<input type="text" name="contact" id="contact" autocomplete="email" required aria-describedby="fout"></label>
-    <p class="fout v" id="fout" hidden>Vul je e-mailadres of telefoonnummer in, dan kunnen we antwoorden.</p>
-    <label class="vink v"><input type="checkbox" name="staal" id="staal"><span>Stuur me ook een staal<span id="staalkleur"></span></span></label>
-    <button class="knop v" type="submit">Vraag een offerte</button>
-    <p class="ok v" role="status"></p>
+    <label>Hoeveel m² ongeveer?<input type="text" name="m2" inputmode="numeric" autocomplete="off"></label>
+    <label>Wanneer?<input type="text" name="datum" autocomplete="off"></label>
+    <label>E-mail of telefoon (verplicht)<input type="text" name="contact" id="contact" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="fout"></label>
+    <p class="fout" id="fout" hidden>Vul je e-mailadres of telefoonnummer in, dan kunnen we antwoorden.</p>
+    <label class="vink"><input type="checkbox" name="staal" id="staal"><span>Stuur me ook een staal<span id="staalkleur"></span></span></label>
+    <button class="knop" type="submit">Vraag een offerte</button>
+    <p class="ok" role="status"></p>
   </form>
+  <img class="opgerold" src="img/opgerold-groen.webp" width="1300" height="900" alt="Dezelfde rol tapijt, weer opgerold" loading="lazy">
 </section>
 </main>
 <footer><img src="img/logo.png" width="284" height="110" alt="Cover Flooring"><p>Hoogveld 90, Dendermonde</p><p>Sinds 1988</p><nav aria-label="Voettekst"><a href="https://coverflooring.com/assortiment/">Assortiment</a><a href="https://coverflooring.com/over-ons/">Over ons</a><a href="https://coverflooring.com/contact/">Contact</a></nav></footer>
-<script src="main.js"></script>
+<script src="main.js?v=10"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@ if (!stil) {
 
 // Gekozen kleur in tekst en bij het staal
 let gekozen = 'Donkergroen';
-document.querySelectorAll('.stalen input').forEach(r => r.addEventListener('change', () => { gekozen = r.dataset.naam; $('.stalen legend b').textContent = gekozen; if ($('#staalkleur').textContent) $('#staalkleur').textContent = ' in ' + gekozen.toLowerCase(); if (stil) { $('.rol source').srcset = `rol/${r.value}-m00.webp`; $('.rol img').src = `rol/${r.value}-d00.webp`; } }));
+document.querySelectorAll('.stalen input').forEach(r => r.addEventListener('change', () => { gekozen = r.dataset.naam; $('.opgerold').src = `img/opgerold-${r.value}.webp`; $('.stalen legend b').textContent = gekozen; if ($('#staalkleur').textContent) $('#staalkleur').textContent = ' in ' + gekozen.toLowerCase(); if (stil) { $('.rol source').srcset = `rol/${r.value}-m00.webp`; $('.rol img').src = `rol/${r.value}-d00.webp`; } }));
 
 // Toepassing kiezen: uitleg klapt open en het product wisselt
 const plekken = [...document.querySelectorAll('.plek')], beelden = [...document.querySelectorAll('.toon img')];
